@@ -4,15 +4,19 @@ import { useState } from "react";
 
 export default function Home() {
   const [notes, setNotes] = useState("");
+  const [result, setResult] = useState(null);
 
   async function summarizeNotes() {
     if (!notes.trim()) return;
 
-    await fetch("http://127.0.0.1:8000/summarize", {
+    const res = await fetch("http://127.0.0.1:8000/summarize", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ notes }),
     });
+
+    const data = await res.json();
+    setResult(data);
   }
 
   return (
@@ -33,6 +37,13 @@ export default function Home() {
       >
         Generate Summary
       </button>
+
+      {result && (
+        <div className="mt-8 border p-4">
+          <h2 className="text-xl font-semibold mb-2">AI Response</h2>
+          <div className="whitespace-pre-line">{result.response}</div>
+        </div>
+      )}
     </div>
   );
 }
