@@ -3,45 +3,85 @@
 import { useState } from "react";
 
 export default function Home() {
+
   const [notes, setNotes] = useState("");
+
+  const [loading, setLoading] = useState(false);
+
   const [result, setResult] = useState(null);
 
   async function summarizeNotes() {
+
     if (!notes.trim()) return;
 
-    const res = await fetch("http://127.0.0.1:8000/summarize", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ notes }),
-    });
+    setLoading(true);
 
-    const data = await res.json();
-    setResult(data);
+    try {
+
+      const res = await fetch(
+        "http://127.0.0.1:8000/summarize",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            notes: notes,
+          }),
+        }
+      );
+
+      const data = await res.json();
+
+      setResult(data);
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+
+    setLoading(false);
   }
 
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold">RecallAI</h1>
-      <p className="mt-1">AI-powered study notes summarizer</p>
+
+    <div className="min-h-screen bg-zinc-950 text-white p-8">
+
+      <h1 className="text-4xl font-bold">
+        RecallAI
+      </h1>
+
+      <p className="text-zinc-400 mt-2">
+        AI-powered study notes summarizer
+      </p>
 
       <textarea
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        placeholder="Paste lecture notes here..."
-        className="mt-6 w-full h-64 border p-4"
+        placeholder="Paste lecture notes, study material, or text here..."
+        className="mt-6 w-full h-64 bg-zinc-900 border border-zinc-700 p-4 outline-none"
       />
 
       <button
         onClick={summarizeNotes}
-        className="mt-4 px-5 py-3 bg-black text-white"
+        className="mt-4 px-5 py-3 bg-white text-black font-medium hover:opacity-80"
       >
-        Generate Summary
+        {loading ? "Generating..." : "Generate Summary"}
       </button>
 
       {result && (
-        <div className="mt-8 border p-4">
-          <h2 className="text-xl font-semibold mb-2">AI Response</h2>
-          <div className="whitespace-pre-line">{result.response}</div>
+
+        <div className="mt-8 border border-zinc-800 p-5 bg-zinc-900">
+
+          <h2 className="text-2xl font-semibold mb-4">
+            AI Response
+          </h2>
+
+          <div className="whitespace-pre-line text-zinc-300">
+            {result.response}
+          </div>
+
         </div>
       )}
     </div>
