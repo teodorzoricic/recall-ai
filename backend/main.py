@@ -24,7 +24,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 class NotesRequest(BaseModel):
     notes: str
 
@@ -32,7 +31,18 @@ class NotesRequest(BaseModel):
 @app.post("/summarize")
 def summarize(data: NotesRequest):
 
-    prompt = f"Summarize these study notes in a few sentences:\n\n{data.notes}"
+    prompt = f"""
+    You are an AI study assistant.
+
+    Analyze these notes and return:
+
+    1. Short summary
+    2. Key points
+    3. 3 quiz questions
+
+    Notes:
+    {data.notes}
+    """
 
     completion = client.chat.completions.create(
         model="llama-3.1-8b-instant",
