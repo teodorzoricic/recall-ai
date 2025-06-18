@@ -46,44 +46,68 @@ export default function Home() {
 
   return (
 
-    <div className="min-h-screen bg-zinc-950 text-white p-8">
+    <div className="min-h-screen bg-zinc-950 text-white">
 
-      <h1 className="text-4xl font-bold">
-        RecallAI
-      </h1>
+      {/* HEADER */}
 
-      <p className="text-zinc-400 mt-2">
-        AI-powered study notes summarizer
-      </p>
+      <div className="border-b border-zinc-800 p-6">
 
-      <textarea
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        placeholder="Paste lecture notes, study material, or text here..."
-        className="mt-6 w-full h-64 bg-zinc-900 border border-zinc-700 p-4 outline-none"
-      />
+        <h1 className="text-4xl font-bold">
+          RecallAI
+        </h1>
 
-      <button
-        onClick={summarizeNotes}
-        className="mt-4 px-5 py-3 bg-white text-black font-medium hover:opacity-80"
-      >
-        {loading ? "Generating..." : "Generate Summary"}
-      </button>
+        <p className="text-zinc-400 mt-2">
+          AI-powered study notes summarizer
+        </p>
 
-      {result && (
+      </div>
 
-        <div className="mt-8 border border-zinc-800 p-5 bg-zinc-900">
+      {/* MAIN */}
+
+      <div className="max-w-5xl mx-auto p-6">
+
+        {/* INPUT */}
+
+        <div className="border border-zinc-800 rounded-xl p-5 bg-zinc-900">
 
           <h2 className="text-2xl font-semibold mb-4">
-            AI Response
+            Paste Your Notes
           </h2>
 
-          <div className="whitespace-pre-line text-zinc-300">
-            {result.response}
-          </div>
+          <textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Paste lecture notes, study material, or text here..."
+            className="w-full h-64 bg-zinc-950 border border-zinc-700 rounded-lg p-4 outline-none"
+          />
+
+          <button
+            onClick={summarizeNotes}
+            className="mt-4 px-5 py-3 bg-white text-black rounded-lg font-medium hover:opacity-80"
+          >
+            {loading ? "Generating..." : "Generate Summary"}
+          </button>
 
         </div>
-      )}
+
+       {/* RESULTS */}
+
+{result && (
+
+  <div className="mt-8 border border-zinc-800 rounded-xl p-5 bg-zinc-900">
+
+    <h2 className="text-2xl font-semibold mb-4">
+      AI Response
+    </h2>
+
+    <div className="whitespace-pre-line text-zinc-300">
+      {result.response}
+    </div>
+
+  </div>
+)}
+      </div>
+
     </div>
   );
 }
